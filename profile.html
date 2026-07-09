@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your Happenenis.co profile, settings, favorites list, and check transactions history.">
+  <title>My Profile | Happenenis.co</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+
+  <!-- Sticky Navbar Header -->
+  <header></header>
+
+  <!-- Profile Content Grid Layout -->
+  <main style="flex-grow: 1; margin-top: 100px; margin-bottom: 60px;" class="container">
+    <div style="display: grid; grid-template-columns: 300px 1fr; gap: 40px;" class="form-row">
+      
+      <!-- Left Column: User details, photo updates, logout -->
+      <aside>
+        <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px; text-align: center; box-shadow: var(--shadow-premium);" class="animate-scale-in">
+          <div style="position: relative; width: 120px; height: 120px; margin: 0 auto 20px auto;">
+            <img id="profile-avatar-img" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=150&q=80" alt="Avatar" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid var(--color-orange);">
+          </div>
+          
+          <h2 id="profile-display-name" style="font-size: 1.4rem; margin-bottom: 4px; font-weight: 700;">Attendee Name</h2>
+          <p id="profile-display-email" style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 24px;">attendee@example.com</p>
+
+          <form id="profile-update-form" style="text-align: left; display: flex; flex-direction: column; gap: 16px;">
+            <div class="form-group">
+              <label class="form-label" for="profile-name">Full Name</label>
+              <input type="text" id="profile-name" class="form-control" style="background-color: var(--bg-secondary);" required>
+            </div>
+            
+            <div class="form-group">
+              <label class="form-label" for="profile-email">Email Address</label>
+              <input type="email" id="profile-email" class="form-control" style="background-color: var(--bg-secondary);" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="profile-photo-url">Avatar Image URL</label>
+              <input type="url" id="profile-photo-url" class="form-control" style="background-color: var(--bg-secondary);" placeholder="https://image-url.com">
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-sm">Save Changes</button>
+            <button type="button" id="profile-logout-btn" class="btn btn-danger btn-sm" style="margin-top: 10px;">Log Out</button>
+          </form>
+        </div>
+      </aside>
+
+      <!-- Right Column: Tabs for Bookings vs Saved Favorites -->
+      <section>
+        
+        <!-- Tab menu triggers -->
+        <div style="display: flex; gap: 24px; border-bottom: 1px solid var(--border-color); margin-bottom: 32px;" class="animate-slide-down">
+          <button type="button" id="tab-bookings-btn" style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); border-bottom: 2px solid var(--color-orange); padding: 12px 4px; cursor: pointer;">
+            Purchased Tickets
+          </button>
+          <button type="button" id="tab-favorites-btn" style="font-size: 1.1rem; font-weight: 700; color: var(--text-secondary); padding: 12px 4px; cursor: pointer;">
+            Saved Favorites
+          </button>
+        </div>
+
+        <!-- Bookings Content Tab -->
+        <div id="tab-bookings-content" class="dashboard-panel animate-fade-in" style="padding: 24px;">
+          <h3 style="font-size: 1.25rem; margin-bottom: 20px;">Transactions History</h3>
+          
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Event Details</th>
+                  <th>Seat Type</th>
+                  <th>Qty / Paid</th>
+                  <th>Entrance Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-history-tbody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Favorites Content Tab -->
+        <div id="tab-favorites-content" class="animate-fade-in" style="display: none;">
+          <div style="margin-bottom: 24px;">
+            <h3 style="font-size: 1.25rem;">My Saved Events</h3>
+          </div>
+          
+          <div class="card-grid" id="favorites-events-grid">
+            <!-- Populated dynamically via events.js -->
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Happenenis<span>.co</span></h2>
+          <p>Premium ticketing SaaS for events organizers and elite ticket booking. Luxury, simplified.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Links</h3>
+          <ul>
+            <li><a href="home.html">Home Hub</a></li>
+            <li><a href="explore.html">Explore Page</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Organizer</h3>
+          <ul>
+            <li><a href="index.html#pricing">Become Organizer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="settings.html">Settings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Happenenis.co. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/organizer.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

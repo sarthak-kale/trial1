@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Happenenis.co is the premium event ticket organizer and booking platform for upscale gatherings, music, culinary masterclasses, and fashion galas.">
+  <title>Happenenis.co | Premium Event Ticket Organizer</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Header Area -->
+  <header></header>
+
+  <!-- Hero Section -->
+  <section class="section-padding" style="padding-top: 140px; background: radial-gradient(circle at 75% 20%, rgba(255, 122, 0, 0.08) 0%, transparent 60%);">
+    <div class="container text-center">
+      <div class="badge badge-primary reveal stagger-1" style="margin-bottom: 20px;">Happenenis.co Gateway</div>
+      <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 24px; font-weight: 800;" class="reveal stagger-2" data-translate="hero_title">
+        Unforgettable Moments,<br>Booked Seamlessly.
+      </h1>
+      <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 40px auto; line-height: 1.6; font-size: 1.1rem;" class="reveal stagger-3" data-translate="hero_sub">
+        Happenenis.co is the premium gateway to high-end concerts, culinary summits, tech conventions, and fashion runways.
+      </p>
+      <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; max-width: 480px; margin: 0 auto;" class="reveal stagger-4">
+        <a href="home.html" class="btn btn-primary" style="flex: 1; min-width: 200px;" data-translate="explore_btn">Continue as Attendee</a>
+        <a href="#pricing" class="btn btn-secondary" style="flex: 1; min-width: 200px;" data-translate="organizer_btn">Become Organizer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Grid -->
+  <section class="section-padding" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="margin-bottom: 40px;" class="text-center">
+        <h2 style="font-size: 2rem; margin-bottom: 12px;" data-translate="categories">Browse Categories</h2>
+        <p style="color: var(--text-secondary);">Select a theme to filter your experiences</p>
+      </div>
+      
+      <div class="category-grid">
+        <div class="category-card" onclick="window.location.href='explore.html?cat=Music'">
+          <i class="fas fa-music"></i>
+          <h3>Music</h3>
+        </div>
+        <div class="category-card" onclick="window.location.href='explore.html?cat=Food'">
+          <i class="fas fa-utensils"></i>
+          <h3>Food</h3>
+        </div>
+        <div class="category-card" onclick="window.location.href='explore.html?cat=Tech'">
+          <i class="fas fa-laptop-code"></i>
+          <h3>Tech</h3>
+        </div>
+        <div class="category-card" onclick="window.location.href='explore.html?cat=Fashion'">
+          <i class="fas fa-tshirt"></i>
+          <h3>Fashion</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Events Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px;">
+        <div>
+          <h2 style="font-size: 2rem; margin-bottom: 8px;" data-translate="featured">Featured Events</h2>
+          <p style="color: var(--text-secondary);">Curated highlights selected for you</p>
+        </div>
+        <a href="explore.html" class="btn btn-secondary btn-sm" style="width: auto;">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div id="featured-carousel-container" style="overflow: hidden; width: 100%; position: relative;">
+        <div class="card-grid" id="featured-events-container" style="display: flex; flex-wrap: nowrap; gap: 24px; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); cursor: grab; width: max-content; will-change: transform;">
+          <!-- Loading skeletons -->
+          <div class="event-card">
+            <div class="skeleton skeleton-image"></div>
+            <div class="event-card-content">
+              <div class="skeleton skeleton-text short" style="margin-bottom: 12px;"></div>
+              <div class="skeleton skeleton-text" style="margin-bottom: 8px;"></div>
+              <div class="skeleton skeleton-text medium" style="margin-bottom: 24px;"></div>
+              <div class="skeleton skeleton-text short"></div>
+            </div>
+          </div>
+          <div class="event-card">
+            <div class="skeleton skeleton-image"></div>
+            <div class="event-card-content">
+              <div class="skeleton skeleton-text short" style="margin-bottom: 12px;"></div>
+              <div class="skeleton skeleton-text" style="margin-bottom: 8px;"></div>
+              <div class="skeleton skeleton-text medium" style="margin-bottom: 24px;"></div>
+              <div class="skeleton skeleton-text short"></div>
+            </div>
+          </div>
+          <div class="event-card">
+            <div class="skeleton skeleton-image"></div>
+            <div class="event-card-content">
+              <div class="skeleton skeleton-text short" style="margin-bottom: 12px;"></div>
+              <div class="skeleton skeleton-text" style="margin-bottom: 8px;"></div>
+              <div class="skeleton skeleton-text medium" style="margin-bottom: 24px;"></div>
+              <div class="skeleton skeleton-text short"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trending Events Section -->
+  <section class="section-padding" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div style="margin-bottom: 40px;">
+        <h2 style="font-size: 2rem; margin-bottom: 8px;" data-translate="trending">Trending Right Now</h2>
+        <p style="color: var(--text-secondary);">Experiences capturing global attention</p>
+      </div>
+      
+      <div class="card-grid" id="trending-events-container">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Organizer Preview Card Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; box-shadow: var(--shadow-premium);" class="form-row">
+        <div>
+          <span class="badge badge-primary" style="margin-bottom: 16px;">Platform Ecosystem</span>
+          <h2 style="font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2;">Host, Validate & Track ticket sales in real-time.</h2>
+          <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 30px;">
+            Upgrade your profile to organizer and access our modern SaaS toolkit. Create events, establish multi-tiered ticketing, examine revenue metrics, and validate admissions directly on your mobile device.
+          </p>
+          <ul style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 30px;">
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <i class="fas fa-check-circle" style="color: var(--color-orange);"></i>
+              <span>Multi-tier Ticket Setup</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <i class="fas fa-check-circle" style="color: var(--color-orange);"></i>
+              <span>HTML5 Canvas Analytics Charts</span>
+            </li>
+            <li style="display: flex; align-items: center; gap: 12px;">
+              <i class="fas fa-check-circle" style="color: var(--color-orange);"></i>
+              <span>Simulated QR Ticket Validation App</span>
+            </li>
+          </ul>
+        </div>
+        <div style="position: relative;">
+          <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?auto=format&fit=crop&w=800&q=80" alt="Event Planning" style="border-radius: var(--radius-lg); border: 1px solid var(--border-color); width: 100%;">
+          <div style="position: absolute; bottom: -20px; right: -20px; background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px; width: 220px;" class="animate-slide-right">
+            <h4 style="font-size: 1rem; margin-bottom: 6px; font-weight: 700;">Host Count</h4>
+            <div style="font-size: 2.2rem; font-weight: 800; color: var(--color-orange); font-family: var(--font-heading);">12.4k+</div>
+            <p style="color: var(--text-secondary); font-size: 0.8rem;">Global event managers active today</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="section-padding" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 40px;">
+        <h2 style="font-size: 2rem; margin-bottom: 12px;">What Our Attendees Say</h2>
+        <p style="color: var(--text-secondary);">Premium experiences leave lasting reviews</p>
+      </div>
+      
+      <div class="card-grid">
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user-info">
+              <div class="review-avatar">CD</div>
+              <div>
+                <div class="review-name">Clara Dubois</div>
+                <div class="review-date">2 days ago</div>
+              </div>
+            </div>
+            <div class="review-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+          <p class="review-content">
+            "Happenenis.co has completely changed how I find exclusive dinners in New York. The Apple-like UI flows wonderfully and the tickets render in my wallet in seconds."
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user-info">
+              <div class="review-avatar">TH</div>
+              <div>
+                <div class="review-name">Thomas H.</div>
+                <div class="review-date">1 week ago</div>
+              </div>
+            </div>
+            <div class="review-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+          </div>
+          <p class="review-content">
+            "Setting up as an organizer was straightforward. I simulated my premium payments, published my tickets, and the dashboards are tracking my admissions in real-time."
+          </p>
+        </div>
+        <div class="review-card">
+          <div class="review-header">
+            <div class="review-user-info">
+              <div class="review-avatar">MK</div>
+              <div>
+                <div class="review-name">Mia Kovic</div>
+                <div class="review-date">3 weeks ago</div>
+              </div>
+            </div>
+            <div class="review-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+            </div>
+          </div>
+          <p class="review-content">
+            "The minimalist look feels very luxury. Everything is clean and simple. Had a small issue applying a promo code, but it worked when I capitalized it."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Plans Section -->
+  <span id="pricing"></span>
+  <section class="section-padding">
+    <div class="container">
+      <div class="text-center" style="margin-bottom: 50px;">
+        <h2 style="font-size: 2.2rem; margin-bottom: 12px;">Become an Organizer</h2>
+        <p style="color: var(--text-secondary); max-width: 500px; margin: 0 auto;">Select your plan and access the complete event organization portal.</p>
+      </div>
+      
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 720px; margin: 0 auto;" class="form-row">
+        <!-- Starter Plan (Free) -->
+        <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-premium); display: flex; flex-direction: column;">
+          <h3 style="font-size: 1.4rem; margin-bottom: 8px;">Basic Host</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 24px;">Browse event layouts and read metrics</p>
+          <div style="font-size: 2rem; font-weight: 800; margin-bottom: 24px; font-family: var(--font-heading);">$0 <span style="font-size: 1rem; color: var(--text-secondary); font-weight: 400;">/ free</span></div>
+          
+          <ul style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; font-size: 0.9rem;">
+            <li><i class="fas fa-check" style="color: var(--color-orange); margin-right: 8px;"></i> Access Attendee Hub</li>
+            <li><i class="fas fa-check" style="color: var(--color-orange); margin-right: 8px;"></i> Save Event Favorites</li>
+            <li><i class="fas fa-times" style="color: var(--text-secondary); margin-right: 8px; opacity: 0.5;"></i> Create Custom Tickets</li>
+            <li><i class="fas fa-times" style="color: var(--text-secondary); margin-right: 8px; opacity: 0.5;"></i> Real-time Scanner Tool</li>
+          </ul>
+          
+          <button class="btn btn-secondary" onclick="window.location.href='home.html'" style="margin-top: auto;">Explore Portal</button>
+        </div>
+
+        <!-- Pro Plan (Paid Organizer Simulation) -->
+        <div style="background-color: var(--bg-card); border: 2px solid var(--color-orange); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-premium); display: flex; flex-direction: column; position: relative;">
+          <div style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background-color: var(--color-orange); color: white; padding: 4px 14px; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">RECOMMENDED</div>
+          
+          <h3 style="font-size: 1.4rem; margin-bottom: 8px;">Pro Organizer</h3>
+          <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 24px;">Full analytics tools and ticket publishing capabilities</p>
+          <div style="font-size: 2rem; font-weight: 800; margin-bottom: 24px; font-family: var(--font-heading);">$49 <span style="font-size: 1rem; color: var(--text-secondary); font-weight: 400;">/ monthly</span></div>
+          
+          <ul style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; font-size: 0.9rem;">
+            <li><i class="fas fa-check" style="color: var(--color-orange); margin-right: 8px;"></i> Publish Unlimited Events</li>
+            <li><i class="fas fa-check" style="color: var(--color-orange); margin-right: 8px;"></i> Multi-tier Pricing options</li>
+            <li><i class="fas fa-check" style="color: var(--color-orange); margin-right: 8px;"></i> HTML5 Canvas Charting</li>
+            <li><i class="fas fa-check" style="color: var(--color-orange); margin-right: 8px;"></i> Simulated Admissions Scanner</li>
+          </ul>
+          
+          <button class="btn btn-primary" id="become-organizer-btn" style="margin-top: auto;">Become Organizer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section-padding" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container" style="max-width: 800px;">
+      <div class="text-center" style="margin-bottom: 40px;">
+        <h2 style="font-size: 2rem; margin-bottom: 12px;" data-translate="faq_title">Frequently Asked Questions</h2>
+        <p style="color: var(--text-secondary);">Everything you need to know about the Happenenis portal</p>
+      </div>
+      
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px;">
+          <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
+            How do I access my purchased tickets? <i class="fas fa-chevron-down" style="font-size: 0.85rem; color: var(--color-orange);"></i>
+          </h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-top: 10px;">
+            Once you complete a booking on the checkout page, your digital pass is saved in your local database. Navigate to the "Ticket Wallet" in your user dropdown menu to see your passes and scan codes.
+          </p>
+        </div>
+
+        <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px;">
+          <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
+            How does the ticket scanner work? <i class="fas fa-chevron-down" style="font-size: 0.85rem; color: var(--color-orange);"></i>
+          </h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-top: 10px; display: none;">
+            We offer a simulated Scanner portal. Access the scanner as an organizer, choose a booking ID from the dropdown selection, and validate. The database will update the status and trigger checked-in logs.
+          </p>
+        </div>
+
+        <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px;">
+          <h4 style="font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'none' ? 'block' : 'none'">
+            Can I edit or cancel my bookings? <i class="fas fa-chevron-down" style="font-size: 0.85rem; color: var(--color-orange);"></i>
+          </h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-top: 10px; display: none;">
+            Yes, you can check all active purchases on your Profile page. The organizer can also inspect dashboard attendees tables and manage details if cancellations are needed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Simulated Payment Modal -->
+  <div id="payment-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); z-index: 2000; align-items: center; justify-content: center;">
+    <div class="form-container animate-scale-in" style="width: 100%; max-width: 440px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+        <h3 style="font-size: 1.4rem;">Host Activation</h3>
+        <button id="close-modal-btn" style="color: var(--text-secondary); font-size: 1.2rem;"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 20px; line-height: 1.4;">
+        Enter mock payment details to unlock the Organizer Dashboard. No real charge will occur.
+      </p>
+      
+      <form id="payment-form">
+        <div class="form-group">
+          <label class="form-label">Subscription Tier</label>
+          <input type="text" class="form-control" value="Pro Organizer - $49/mo" readonly style="opacity: 0.7;">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <div style="position: relative;">
+            <input type="text" class="form-control" placeholder="4111 2222 3333 4444" required pattern="[0-9 ]{15,19}" maxlength="19">
+            <i class="far fa-credit-card" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: var(--text-secondary);"></i>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Expiry</label>
+            <input type="text" class="form-control" placeholder="MM/YY" required pattern="[0-9/]{5}" maxlength="5">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVC</label>
+            <input type="password" class="form-control" placeholder="123" required pattern="[0-9]{3,4}" maxlength="4">
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Process Checkout</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Happenenis<span>.co</span></h2>
+          <p>Premium ticketing SaaS for events organizers and elite ticket booking. Luxury, simplified.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Attendee</h3>
+          <ul>
+            <li><a href="home.html">Home Hub</a></li>
+            <li><a href="explore.html">Browse Events</a></li>
+            <li><a href="wallet.html">My Wallet</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Organizer</h3>
+          <ul>
+            <li><a href="organizer-dashboard.html">Dashboard</a></li>
+            <li><a href="create-event.html">Host Event</a></li>
+            <li><a href="scanner.html">Admissions Scanner</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="settings.html">Language Settings</a></li>
+            <li><a href="admin.html">Platform Metrics</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Happenenis.co. All rights reserved.</p>
+        <p>Built with Vanilla Stack (HTML, CSS, JS)</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Javascript Modules -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/organizer.js"></script>
+</body>
+</html>

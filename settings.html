@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Configure push notifications, email alerts, language preferences, and body theme on Happenenis.co.">
+  <title>Settings | Happenenis.co</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Header -->
+  <header></header>
+
+  <!-- Dashboard Container (Class added via JS if user is organizer to maintain sidebar structure) -->
+  <div id="settings-layout-container" class="dashboard-container">
+    
+    <!-- Sidebar (Conditionally shown/hidden via JS based on Organizer status) -->
+    <aside class="dashboard-sidebar" id="settings-sidebar" style="display: none;">
+      <div class="sidebar-title">Organizer Portal</div>
+      <div class="sidebar-menu">
+        <a href="organizer-dashboard.html" class="sidebar-link">
+          <i class="fas fa-chart-pie"></i> Dashboard
+        </a>
+        <a href="create-event.html" class="sidebar-link">
+          <i class="fas fa-plus-circle"></i> Create Event
+        </a>
+        <a href="manage-events.html" class="sidebar-link">
+          <i class="fas fa-tasks"></i> Manage Events
+        </a>
+        <a href="analytics.html" class="sidebar-link">
+          <i class="fas fa-chart-line"></i> Analytics Report
+        </a>
+        <a href="scanner.html" class="sidebar-link">
+          <i class="fas fa-qrcode"></i> Scan Tickets
+        </a>
+        <a href="settings.html" class="sidebar-link active">
+          <i class="fas fa-sliders-h"></i> Settings
+        </a>
+      </div>
+      <div style="margin-top: auto; padding-left: 12px;">
+        <a href="home.html" style="font-size: 0.85rem; color: var(--text-secondary);"><i class="fas fa-chevron-left" style="margin-right: 6px;"></i> Attendee Hub</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-content animate-fade-in" id="settings-main-content" style="padding: 40px;">
+      <div class="dashboard-header">
+        <div class="dashboard-header-title">
+          <h1>Application Settings</h1>
+          <p>Configure theme preferences, translation dictionaries, and alerts</p>
+        </div>
+      </div>
+
+      <div class="form-container" style="max-width: 600px; padding: 36px; margin: 0;">
+        <form id="app-settings-form" style="display: flex; flex-direction: column; gap: 24px;">
+          
+          <!-- Theme Preference Toggle -->
+          <div class="switch-group" style="padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+            <div>
+              <h4 style="font-size: 1rem; margin-bottom: 4px; font-weight: 600;">Theme Style</h4>
+              <p style="color: var(--text-secondary); font-size: 0.85rem;">Toggle Light Theme mode across components</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settings-theme-toggle">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Language Selection -->
+          <div class="form-group" style="padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+            <label class="form-label" for="settings-lang">Preferred Language</label>
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 12px;">Select dictionary settings for the Portal</p>
+            <select id="settings-lang" class="form-control" style="background-color: var(--bg-secondary);">
+              <option value="en">English (EN)</option>
+              <option value="es">Español (ES)</option>
+              <option value="fr">Français (FR)</option>
+            </select>
+          </div>
+
+          <!-- Push Alerts Toggle -->
+          <div class="switch-group" style="padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+            <div>
+              <h4 style="font-size: 1rem; margin-bottom: 4px; font-weight: 600;">Push Notifications</h4>
+              <p style="color: var(--text-secondary); font-size: 0.85rem;">Show in-app transaction toasts</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settings-push-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <!-- Email Alerts Toggle -->
+          <div class="switch-group" style="padding-bottom: 10px;">
+            <div>
+              <h4 style="font-size: 1rem; margin-bottom: 4px; font-weight: 600;">Email Notifications</h4>
+              <p style="color: var(--text-secondary); font-size: 0.85rem;">Send invoice logs on checkout success</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="settings-email-toggle" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="margin-top: 10px;">Save Settings</button>
+        </form>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/organizer.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View ticket tiers, location maps, schedules, and reviews for this premium event on Happenenis.co.">
+  <title>Event Details | Happenenis.co</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Dynamic Header -->
+  <header></header>
+
+  <!-- Details Content wrapper -->
+  <main style="margin-top: 70px; margin-bottom: 80px;">
+    
+    <!-- Hero Banner (Full width feeling) -->
+    <div id="details-banner-section" style="width: 100%; height: 420px; position: relative; background-color: var(--bg-secondary);">
+      <img id="details-banner-img" src="" alt="Event Banner" style="width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75);">
+      <div style="position: absolute; bottom: 0; left: 0; width: 100%; background: linear-gradient(to top, rgba(15,15,15,0.95), transparent); padding: 40px 0 20px 0;">
+        <div class="container">
+          <span class="badge badge-primary" id="details-category" style="margin-bottom: 12px;">Category</span>
+          <h1 id="details-title" style="font-size: 2.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 12px; max-width: 800px;">Event Title</h1>
+          <p id="details-subtitle" style="color: var(--text-secondary); font-size: 1.05rem;"><i class="fas fa-map-marker-alt" style="color: var(--color-orange); margin-right: 6px;"></i> Venue Location</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Container Grid -->
+    <div class="container" style="padding-top: 40px;">
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 40px;" class="form-row">
+        
+        <!-- Left Column: Details, Gallery, Reviews -->
+        <div>
+          <!-- Quick Meta Box -->
+          <div style="display: flex; gap: 24px; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 24px; background-color: var(--bg-card); margin-bottom: 32px;" class="form-row">
+            <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+              <i class="far fa-calendar-alt" style="font-size: 1.8rem; color: var(--color-orange);"></i>
+              <div>
+                <span style="display: block; font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Event Date</span>
+                <span style="font-weight: 600;" id="details-date">Loading...</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+              <i class="far fa-clock" style="font-size: 1.8rem; color: var(--color-orange);"></i>
+              <div>
+                <span style="display: block; font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Doors Open</span>
+                <span style="font-weight: 600;" id="details-time">Loading...</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 12px; flex: 1;">
+              <i class="far fa-eye" style="font-size: 1.8rem; color: var(--color-orange);"></i>
+              <div>
+                <span style="display: block; font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase;">Views Count</span>
+                <span style="font-weight: 600;" id="details-views">Loading...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <section style="margin-bottom: 40px;">
+            <h3 style="font-size: 1.4rem; margin-bottom: 16px;">About The Experience</h3>
+            <p id="details-description" style="color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem;">
+              Event Description...
+            </p>
+          </section>
+
+          <!-- Gallery Carousel Slider -->
+          <section style="margin-bottom: 40px;">
+            <h3 style="font-size: 1.4rem; margin-bottom: 16px;">Visual Gallery</h3>
+            
+            <div class="carousel-container" style="height: 340px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); position: relative; overflow: hidden; background-color: var(--bg-secondary);">
+              <div class="carousel-track" id="details-gallery-carousel" style="display: flex; height: 100%; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);">
+                <div style="min-width: 100%; height: 100%; overflow: hidden;">
+                  <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80" alt="Gallery 1" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" class="carousel-img">
+                </div>
+                <div style="min-width: 100%; height: 100%; overflow: hidden;">
+                  <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80" alt="Gallery 2" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" class="carousel-img">
+                </div>
+                <div style="min-width: 100%; height: 100%; overflow: hidden;">
+                  <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Gallery 3" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;" class="carousel-img">
+                </div>
+              </div>
+              
+              <!-- Carousel Controls Arrows -->
+              <button type="button" id="prev-gallery-btn" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background-color: rgba(15, 15, 15, 0.7); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; color: white; border: 1px solid var(--border-color); z-index: 10; transition: var(--transition-smooth);" class="hover-lift">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button type="button" id="next-gallery-btn" style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; background-color: rgba(15, 15, 15, 0.7); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; color: white; border: 1px solid var(--border-color); z-index: 10; transition: var(--transition-smooth);" class="hover-lift">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </section>
+
+          <!-- Reviews Grid Feed -->
+          <section style="border-top: 1px solid var(--border-color); padding-top: 40px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+              <h3 style="font-size: 1.4rem;">Reviews Feed</h3>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span id="details-average-rating" style="font-size: 1.2rem; font-weight: 700; color: var(--color-orange);">0.0</span>
+                <div class="review-stars" id="details-rating-stars">
+                  <!-- stars -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit Review Form -->
+            <div style="background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 28px; margin-bottom: 30px;">
+              <h4 style="font-size: 1.1rem; margin-bottom: 16px;">Write a Review</h4>
+              <form id="submit-review-form">
+                <div class="form-row">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="review-stars-select">Rating (Stars)</label>
+                    <select id="review-stars-select" class="form-control" style="background-color: var(--bg-primary);">
+                      <option value="5">5 Stars - Exceptional</option>
+                      <option value="4">4 Stars - Very Good</option>
+                      <option value="3">3 Stars - Good</option>
+                      <option value="2">2 Stars - Fair</option>
+                      <option value="1">1 Star - Poor</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group" style="margin-top: 16px;">
+                  <label class="form-label" for="review-comment">Review Details</label>
+                  <textarea id="review-comment" class="form-control" placeholder="Share your experience..." style="background-color: var(--bg-primary);" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm" style="width: auto; align-self: flex-start;">Post Review</button>
+              </form>
+            </div>
+
+            <!-- Reviews Cards Grid -->
+            <div style="display: flex; flex-direction: column; gap: 20px;" id="details-reviews-feed">
+              <!-- Load reviews via JS -->
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Column: Checkout Ticket Box Widget -->
+        <div>
+          <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-premium); position: sticky; top: 100px;">
+            <h3 style="font-size: 1.4rem; margin-bottom: 20px;">Book Tickets</h3>
+            
+            <form id="details-ticket-form">
+              <!-- Tiers selector list -->
+              <div class="form-group" style="margin-bottom: 24px;">
+                <label class="form-label">Select Ticket Tier</label>
+                <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 8px;" id="details-ticket-tiers">
+                  <!-- Dynamic check options -->
+                </div>
+              </div>
+
+              <!-- Quantity Selector -->
+              <div class="form-group" style="margin-bottom: 24px;">
+                <label class="form-label" for="details-qty-select">Quantity</label>
+                <div style="display: flex; align-items: center; border: 1px solid var(--border-color); border-radius: var(--radius-md); background-color: var(--bg-secondary); overflow: hidden;">
+                  <button type="button" id="qty-minus-btn" style="padding: 14px; flex: 1; font-weight: bold; border-right: 1px solid var(--border-color); font-size: 1.1rem;">-</button>
+                  <span id="qty-value" style="padding: 14px; flex: 2; text-align: center; font-weight: 700; font-size: 1.1rem; font-family: var(--font-heading);">1</span>
+                  <button type="button" id="qty-plus-btn" style="padding: 14px; flex: 1; font-weight: bold; border-left: 1px solid var(--border-color); font-size: 1.1rem;">+</button>
+                </div>
+              </div>
+
+              <!-- Real-time calculation widget -->
+              <div style="border-top: 1px solid var(--border-color); padding-top: 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--text-secondary); font-size: 0.95rem;">Subtotal</span>
+                <span style="font-size: 1.6rem; font-weight: 800; color: var(--color-orange); font-family: var(--font-heading);" id="details-subtotal">$0</span>
+              </div>
+
+              <!-- Actions -->
+              <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button type="submit" class="btn btn-primary">Book Now</button>
+                <button type="button" id="details-fav-btn" class="btn btn-secondary"><i class="far fa-heart"></i> Save</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Happenenis<span>.co</span></h2>
+          <p>Premium ticketing SaaS for events organizers and elite ticket booking. Luxury, simplified.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Links</h3>
+          <ul>
+            <li><a href="home.html">Home Hub</a></li>
+            <li><a href="explore.html">Explore Page</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Organizer</h3>
+          <ul>
+            <li><a href="index.html#pricing">Become Organizer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="settings.html">Settings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Happenenis.co. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/organizer.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View booking QR codes, validation status, and details in your Happenenis.co ticket wallet.">
+  <title>Ticket Wallet | Happenenis.co</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+
+  <!-- Sticky Navbar Header -->
+  <header></header>
+
+  <!-- Wallet Main Grid Area -->
+  <main style="flex-grow: 1; margin-top: 100px; margin-bottom: 60px;" class="container">
+    
+    <div style="margin-bottom: 32px;" class="animate-slide-down">
+      <h1 style="font-size: 2.2rem; margin-bottom: 6px;">Ticket Wallet</h1>
+      <p style="color: var(--text-secondary); font-size: 0.95rem;">Access your booking passes and simulated checked-in QR states</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px;" class="form-row">
+      
+      <!-- Left Side: List of purchased tickets -->
+      <section>
+        <h3 style="font-size: 1.25rem; margin-bottom: 20px;">My Bookings</h3>
+        <div style="display: flex; flex-direction: column; gap: 16px;" id="wallet-passes-list">
+          <!-- Populated by JS -->
+          <div class="notif-empty" style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 40px;">
+            <i class="fas fa-ticket-alt" style="font-size: 2.5rem; color: var(--color-orange); margin-bottom: 16px; display: block;"></i>
+            <h4>No bookings found</h4>
+            <p style="margin-top: 8px;">Explore our active catalogue to purchase tickets.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Side: Notch ticket visualizer and QR renderer -->
+      <section id="wallet-preview-panel" style="display: none;">
+        <h3 style="font-size: 1.25rem; margin-bottom: 20px;">Digital Pass</h3>
+        
+        <div class="flip-card animate-scale-in" id="ticket-flip-card">
+          <div class="flip-card-inner" id="ticket-card-inner">
+            
+            <!-- CARD FRONT: Ticket Info Details -->
+            <div class="flip-card-front ticket-pass">
+              <!-- Notch Header -->
+              <div class="ticket-pass-header">
+                <span class="ticket-pass-category" id="ticket-category">MUSIC</span>
+                <h2 class="ticket-pass-event-name" id="ticket-title">Symphony of Lights</h2>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);" id="ticket-venue">The Glass Dome Arena</p>
+              </div>
+              
+              <!-- Info Body -->
+              <div class="ticket-pass-body">
+                <div class="ticket-info-grid">
+                  <div class="ticket-info-item">
+                    <h4>Attendee</h4>
+                    <p id="ticket-attendee">Jane Doe</p>
+                  </div>
+                  <div class="ticket-info-item">
+                    <h4>Booking ID</h4>
+                    <p id="ticket-booking-id" class="ticket-id">BK-510928</p>
+                  </div>
+                  <div class="ticket-info-item">
+                    <h4>Schedule</h4>
+                    <p id="ticket-datetime">Aug 15 • 19:30</p>
+                  </div>
+                  <div class="ticket-info-item">
+                    <h4>Tier / Qty</h4>
+                    <p id="ticket-tier-qty">VIP Box / 2x</p>
+                  </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 10px;">
+                  <span class="badge badge-primary" id="ticket-status-badge" style="margin-bottom: 12px;">ACTIVE PASS</span>
+                  <div style="font-size: 0.8rem; color: var(--text-secondary);"><i class="fas fa-sync" style="color: var(--color-orange); margin-right: 6px;"></i> Click to reveal QR Code</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CARD BACK: QR Code canvas -->
+            <div class="flip-card-back ticket-pass">
+              <!-- Notch Header -->
+              <div class="ticket-pass-header">
+                <span class="ticket-pass-category" id="ticket-category-back">MUSIC</span>
+                <h2 class="ticket-pass-event-name" id="ticket-title-back">Symphony of Lights</h2>
+                <p style="font-size: 0.85rem; color: var(--text-secondary);" id="ticket-venue-back">The Glass Dome Arena</p>
+              </div>
+              
+              <!-- QR Body -->
+              <div class="ticket-pass-body" style="align-items: center; justify-content: center; min-height: 220px;">
+                <div class="ticket-qr-container" style="background-color: #FFFFFF; border-radius: var(--radius-md); padding: 12px; display: inline-block;">
+                  <canvas id="qr-canvas" class="ticket-qr-canvas" width="180" height="180"></canvas>
+                </div>
+                <div style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 12px;">
+                  <i class="fas fa-sync" style="color: var(--color-orange); margin-right: 6px;"></i> Click to view ticket details
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Actions Buttons under the card (Not flipped) -->
+        <div style="max-width: 420px; margin: 20px auto 0 auto; display: flex; gap: 12px;">
+          <button type="button" id="download-ticket-btn" class="btn btn-primary btn-sm" style="flex: 1;"><i class="fas fa-download"></i> Download</button>
+          <button type="button" id="share-ticket-btn" class="btn btn-secondary btn-sm" style="flex: 1;"><i class="fas fa-share-alt"></i> Share Pass</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Happenenis<span>.co</span></h2>
+          <p>Premium ticketing SaaS for events organizers and elite ticket booking. Luxury, simplified.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Links</h3>
+          <ul>
+            <li><a href="home.html">Home Hub</a></li>
+            <li><a href="explore.html">Explore Page</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Organizer</h3>
+          <ul>
+            <li><a href="index.html#pricing">Become Organizer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="settings.html">Settings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Happenenis.co. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/organizer.js"></script>
+</body>
+</html>

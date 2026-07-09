@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simulate ticket admissions checks using QR code codes on Happenenis.co.">
+  <title>Admissions Scanner | Happenenis.co</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header></header>
+
+  <!-- Dashboard Container -->
+  <div class="dashboard-container">
+    
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-title">Organizer Portal</div>
+      <div class="sidebar-menu">
+        <a href="organizer-dashboard.html" class="sidebar-link">
+          <i class="fas fa-chart-pie"></i> Dashboard
+        </a>
+        <a href="create-event.html" class="sidebar-link">
+          <i class="fas fa-plus-circle"></i> Create Event
+        </a>
+        <a href="manage-events.html" class="sidebar-link">
+          <i class="fas fa-tasks"></i> Manage Events
+        </a>
+        <a href="analytics.html" class="sidebar-link">
+          <i class="fas fa-chart-line"></i> Analytics Report
+        </a>
+        <a href="scanner.html" class="sidebar-link active">
+          <i class="fas fa-qrcode"></i> Scan Tickets
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <i class="fas fa-sliders-h"></i> Settings
+        </a>
+      </div>
+      <div style="margin-top: auto; padding-left: 12px;">
+        <a href="home.html" style="font-size: 0.85rem; color: var(--text-secondary);"><i class="fas fa-chevron-left" style="margin-right: 6px;"></i> Attendee Hub</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="dashboard-content animate-fade-in">
+      <div class="dashboard-header">
+        <div class="dashboard-header-title">
+          <h1>Ticket Admissions Scanner</h1>
+          <p>Scan ticket codes and validate check-in statuses in real-time</p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;" class="form-row">
+        
+        <!-- Left: Simulated Viewport -->
+        <div class="dashboard-panel text-center">
+          <h3 style="font-size: 1.2rem; margin-bottom: 20px;">Simulated Viewport</h3>
+          
+          <div class="scanner-viewport">
+            <div class="scanner-feed">
+              <div class="scanner-laser" id="laser-line"></div>
+              <div class="scanner-target-box"></div>
+              <p style="position: absolute; bottom: 16px; font-size: 0.8rem; color: rgba(255,255,255,0.6);">Align barcode / QR within frame</p>
+            </div>
+            
+            <!-- Result banner status -->
+            <div id="scan-result-banner" class="scanner-status">
+              <!-- Result content populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Scanner Tools -->
+        <div class="dashboard-panel">
+          <h3 style="font-size: 1.2rem; margin-bottom: 20px;">Scanner Controller</h3>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; margin-bottom: 24px;">
+            Choose a booking transaction from the dropdown to simulate scanner reading, or write a custom ID to test "Invalid Ticket" responses.
+          </p>
+
+          <form id="scanner-controls-form" style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="form-group">
+              <label class="form-label" for="scan-booking-select">Select Active Booking</label>
+              <select id="scan-booking-select" class="form-control" style="background-color: var(--bg-secondary);">
+                <option value="">-- Choose Ticket to Scan --</option>
+                <!-- Populated dynamically via scanner.js -->
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 24px;">
+              <label class="form-label" for="scan-manual-id">Or Input Ticket ID Manually</label>
+              <input type="text" id="scan-manual-id" class="form-control" placeholder="e.g. bk-123456" style="background-color: var(--bg-secondary);">
+            </div>
+
+            <button type="submit" class="btn btn-primary"><i class="fas fa-barcode"></i> Process Simulated Scan</button>
+          </form>
+
+          <!-- History panel -->
+          <div style="margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 24px;">
+            <h4 style="font-size: 0.95rem; margin-bottom: 12px; text-transform: uppercase; color: var(--text-secondary); letter-spacing: 0.03em;">Validation Log</h4>
+            <div style="max-height: 160px; overflow-y: auto; font-size: 0.85rem; display: flex; flex-direction: column; gap: 8px;" id="scanner-history-log">
+              <p style="color: var(--text-secondary); text-align: center; padding: 20px 0;">No tickets scanned this session</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/organizer.js"></script>
+  <script src="js/scanner.js"></script>
+</body>
+</html>

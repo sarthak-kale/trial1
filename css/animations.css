@@ -1,0 +1,491 @@
+/* Premium SaaS Animation System - Happenenis.co */
+
+/* 1. Global Settings Variables */
+:root {
+  --anim-fast: 150ms;
+  --anim-normal: 250ms;
+  --anim-slow: 450ms;
+  --ease-premium: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reduced Motion Settings for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+    transform: none !important;
+  }
+}
+
+/* 2. Page Transitions Layer (Fade + Scale + Blur removal) */
+.page-fade-enter {
+  opacity: 0;
+  transform: scale(0.98);
+  filter: blur(4px);
+  animation: pageFadeIn 300ms var(--ease-premium) forwards;
+}
+
+@keyframes pageFadeIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.page-fade-exit {
+  opacity: 0;
+  transform: scale(0.98);
+  filter: blur(4px);
+  transition: opacity 300ms var(--ease-premium), transform 300ms var(--ease-premium), filter 300ms var(--ease-premium);
+}
+
+/* 3. Global Page Loader screen progress bar */
+.page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #0F0F0F;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity var(--anim-slow) var(--ease-premium), visibility var(--anim-slow) var(--ease-premium);
+}
+
+.page-loader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loader-logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.03em;
+  animation: logoPulse 1.5s infinite ease-in-out;
+}
+
+.loader-logo span {
+  color: #FF7A00;
+}
+
+.loader-bar {
+  width: 200px;
+  height: 3px;
+  background-color: #2A2A2A;
+  border-radius: 999px;
+  margin-top: 24px;
+  overflow: hidden;
+}
+
+.loader-progress {
+  width: 0%;
+  height: 100%;
+  background-color: #FF7A00;
+  transition: width 0.4s cubic-bezier(0.1, 0.8, 0.25, 1);
+}
+
+@keyframes logoPulse {
+  0%, 100% { transform: scale(0.97); opacity: 0.85; }
+  50% { transform: scale(1.02); opacity: 1; }
+}
+
+/* 4. Scroll reveals & Stagger animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: transform, opacity;
+  transition: opacity 500ms var(--ease-premium), transform 500ms var(--ease-premium);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 120ms; }
+.stagger-2 { transition-delay: 240ms; }
+.stagger-3 { transition-delay: 360ms; }
+.stagger-4 { transition-delay: 480ms; }
+.stagger-5 { transition-delay: 600ms; }
+.stagger-6 { transition-delay: 720ms; }
+
+/* 5. Button animations */
+.btn {
+  transition: transform var(--anim-normal) var(--ease-premium), background-color var(--anim-normal) var(--ease-premium), border-color var(--anim-normal) var(--ease-premium), box-shadow var(--anim-normal) var(--ease-premium);
+  will-change: transform, box-shadow;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.03);
+  box-shadow: 0 10px 24px rgba(255, 122, 0, 0.25);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 80ms;
+}
+
+.btn:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Ripple Click waves */
+.ripple {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple-wave 0.5s linear;
+  pointer-events: none;
+}
+
+@keyframes ripple-wave {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* 6. Active Underline link transitions */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #FF7A00;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--anim-normal) var(--ease-premium);
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.logo:hover {
+  transform: scale(1.04);
+  transition: transform var(--anim-normal) var(--ease-premium);
+}
+
+/* 7. Toast Notifications with Countdown Progress Bars */
+.toast {
+  position: relative;
+  overflow: hidden;
+  animation: toastSlideIn var(--anim-normal) var(--ease-premium) forwards;
+}
+
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background-color: #FF7A00;
+  width: 100%;
+  transform-origin: left;
+  animation: toastCountdown 4s linear forwards;
+}
+
+.toast.toast-error .toast-progress {
+  background-color: #D32F2F;
+}
+
+@keyframes toastSlideIn {
+  from {
+    transform: translateX(50px) translateY(-10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes toastCountdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* 8. Input fields Error Shake & Success vector tick */
+.shake {
+  animation: errorShake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes errorShake {
+  10%, 90% { transform: translate3d(-3px, 0, 0); }
+  20%, 80% { transform: translate3d(5px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-7px, 0, 0); }
+  40%, 60% { transform: translate3d(7px, 0, 0); }
+}
+
+/* Checkout Success checkmark SVG draws */
+.success-checkmark {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px auto;
+  position: relative;
+}
+
+.check-icon {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  border-radius: 50%;
+  border: 4px solid #FF7A00;
+  box-sizing: border-box;
+}
+
+.check-icon::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 38px;
+  width: 18px;
+  height: 32px;
+  border-right: 4px solid #FF7A00;
+  border-bottom: 4px solid #FF7A00;
+  transform: rotate(45deg);
+  transform-origin: 0% 100%;
+  animation: checkmarkDraw var(--anim-slow) var(--ease-premium) forwards;
+  opacity: 0;
+}
+
+@keyframes checkmarkDraw {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  50% {
+    width: 18px;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 18px;
+    height: 32px;
+    opacity: 1;
+  }
+}
+
+/* 9. Card hover & Event Cards transitions */
+.event-card {
+  transition: transform var(--anim-normal) var(--ease-premium), border-color var(--anim-normal) var(--ease-premium), box-shadow var(--anim-normal) var(--ease-premium);
+  will-change: transform, box-shadow;
+}
+
+.event-card:hover {
+  transform: translateY(-8px);
+  border-color: #FF7A00;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.7), 0 0 15px rgba(255, 122, 0, 0.15);
+}
+
+.event-card-banner img {
+  transition: transform var(--anim-slow) var(--ease-premium);
+}
+
+.event-card:hover .event-card-banner img {
+  transform: scale(1.08);
+}
+
+/* Book Button Slide Up on Hover */
+.event-card-btn {
+  transform: translateY(0);
+  transition: transform var(--anim-normal) var(--ease-premium), background-color var(--anim-normal) var(--ease-premium), border-color var(--anim-normal) var(--ease-premium);
+}
+
+.event-card:hover .event-card-btn {
+  transform: translateY(-2px);
+}
+
+.event-card-favorite-btn i {
+  transition: transform var(--anim-normal) var(--ease-premium);
+}
+
+.event-card:hover .event-card-favorite-btn i {
+  transform: rotate(15deg);
+}
+
+/* 10. Shimmer Waves skeleton loader */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.06) 20%, rgba(255,255,255,0.12) 60%, rgba(255,255,255,0) 100%);
+  animation: shimmer-anim 1.5s infinite;
+}
+
+@keyframes shimmer-anim {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* 11. Subtle float for Hero Section elements */
+.float-subtle {
+  animation: floatAnim 6s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* 12. Floating Labels inputs styles */
+.form-group-floating {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.form-group-floating .form-control {
+  padding: 20px 16px 8px 16px;
+}
+
+.form-group-floating label {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+  transition: all var(--anim-normal) var(--ease-premium);
+}
+
+.form-group-floating .form-control:focus ~ label,
+.form-group-floating .form-control:not(:placeholder-shown) ~ label {
+  top: 12px;
+  font-size: 0.75rem;
+  color: #FF7A00;
+}
+
+/* 13. Modals backdrop blur and scales */
+.modal-overlay {
+  transition: opacity var(--anim-normal) var(--ease-premium), backdrop-filter var(--anim-normal) var(--ease-premium);
+}
+
+.modal-content {
+  transform: scale(0.95) translateY(20px);
+  opacity: 0;
+  transition: transform var(--anim-normal) var(--ease-premium), opacity var(--anim-normal) var(--ease-premium);
+}
+
+.modal-overlay.active .modal-content {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* 14. Dropdown fade, slide down and scale */
+.profile-dropdown, .notif-drawer {
+  opacity: 0;
+  transform: scale(0.96) translateY(-10px);
+  transform-origin: top right;
+  transition: transform var(--anim-normal) var(--ease-premium), opacity var(--anim-normal) var(--ease-premium);
+  will-change: transform, opacity;
+}
+
+.profile-dropdown.show, .notif-drawer.show {
+  display: flex !important;
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+/* Side menu slide from right */
+.nav-mobile-overlay {
+  transform: translateX(100%);
+  transition: transform var(--anim-normal) var(--ease-premium);
+}
+.nav-mobile-overlay.active {
+  transform: translateX(0);
+}
+
+/* 15. Ticket Flip perspectives */
+.flip-card {
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* 16. Stripe style dashboard orange sidebar indicators */
+.sidebar-link {
+  position: relative;
+  transition: color var(--anim-normal) ease, background-color var(--anim-normal) ease;
+}
+
+.sidebar-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 60%;
+  background-color: #FF7A00;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  transition: transform var(--anim-normal) var(--ease-premium);
+  transform-origin: center;
+}
+
+.sidebar-link.active::before {
+  transform: translateY(-50%) scaleY(1);
+}
+
+.sidebar-link:hover::before {
+  transform: translateY(-50%) scaleY(0.7);
+}
+
+/* Table rows staggered fade ins */
+.fade-row {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--anim-normal) var(--ease-premium), transform var(--anim-normal) var(--ease-premium);
+}
+
+.fade-row.visible {
+  opacity: 1;
+  transform: translateY(0);
+}

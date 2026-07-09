@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Search and browse premium concerts, gourmet dinners, and tech keynotes on Happenenis.co.">
+  <title>Attendee Home | Happenenis.co</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Sticky Navbar Header -->
+  <header></header>
+
+  <!-- Attendee Welcome Grid Banner -->
+  <main class="container" style="margin-top: 100px; margin-bottom: 60px;">
+    
+    <!-- Greeting Widget -->
+    <div style="background-color: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 40px; margin-bottom: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; box-shadow: var(--shadow-premium);" class="animate-slide-down">
+      <div>
+        <h1 style="font-size: 2.2rem; margin-bottom: 6px;">Explore Premium Events</h1>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">Select your next luxury experience across the globe</p>
+      </div>
+      
+      <!-- Saved Favorites Tracker -->
+      <div style="display: flex; gap: 20px; align-items: center;">
+        <div style="text-align: right;">
+          <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase;">Saved Favorites</span>
+          <span style="font-size: 1.8rem; font-weight: 800; color: var(--color-orange); font-family: var(--font-heading);" id="saved-count">0</span>
+        </div>
+        <a href="profile.html#favorites-section" class="btn btn-secondary btn-sm" style="width: auto;"><i class="far fa-heart"></i> View Saved</a>
+      </div>
+    </div>
+
+    <!-- Live Search & Filtering Panel -->
+    <section style="margin-bottom: 40px;">
+      <div class="form-container" style="max-width: 100%; padding: 24px; background-color: var(--bg-secondary);">
+        <form id="home-search-form" style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <div style="flex: 2; min-width: 260px; position: relative;">
+            <input type="text" id="home-search-query" class="form-control" placeholder="Search by title, description or location..." style="padding-left: 48px; background-color: var(--bg-primary);">
+            <i class="fas fa-search" style="position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-secondary);"></i>
+          </div>
+          
+          <div style="flex: 1; min-width: 160px;">
+            <select id="home-search-cat" class="form-control" style="background-color: var(--bg-primary);">
+              <option value="All">All Categories</option>
+              <option value="Music">Music</option>
+              <option value="Food">Food</option>
+              <option value="Tech">Tech</option>
+              <option value="Fashion">Fashion</option>
+            </select>
+          </div>
+          
+          <button type="submit" class="btn btn-primary" style="width: auto; padding: 12px 28px;">Search</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Categories Carousels selector -->
+    <section style="margin-bottom: 50px;">
+      <h3 style="font-size: 1.4rem; margin-bottom: 24px;">Quick Category Filters</h3>
+      <div class="category-grid">
+        <div class="category-card" onclick="window.location.href='explore.html?cat=Music'">
+          <i class="fas fa-music"></i>
+          <h3>Music</h3>
+        </div>
+        <div class="category-card" onclick="window.location.href='explore.html?cat=Food'">
+          <i class="fas fa-utensils"></i>
+          <h3>Food</h3>
+        </div>
+        <div class="category-card" onclick="window.location.href='explore.html?cat=Tech'">
+          <i class="fas fa-laptop-code"></i>
+          <h3>Tech</h3>
+        </div>
+        <div class="category-card" onclick="window.location.href='explore.html?cat=Fashion'">
+          <i class="fas fa-tshirt"></i>
+          <h3>Fashion</h3>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Listings Grid -->
+    <section>
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 30px;">
+        <h3 style="font-size: 1.4rem;">Browse All Active Events</h3>
+        <a href="explore.html" class="accent-color" style="font-size: 0.9rem; font-weight: 600;">Advanced Filters <i class="fas fa-filter"></i></a>
+      </div>
+      
+      <div class="card-grid" id="home-events-container">
+        <!-- populated dynamically via events.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h2>Happenenis<span>.co</span></h2>
+          <p>Premium ticketing SaaS for events organizers and elite ticket booking. Luxury, simplified.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Links</h3>
+          <ul>
+            <li><a href="home.html">Home Hub</a></li>
+            <li><a href="explore.html">Explore Page</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Organizer</h3>
+          <ul>
+            <li><a href="index.html#pricing">Become Organizer</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="settings.html">Settings</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Happenenis.co. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/booking.js"></script>
+  <script src="js/wallet.js"></script>
+  <script src="js/organizer.js"></script>
+</body>
+</html>

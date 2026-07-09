@@ -1,0 +1,177 @@
+/* Responsive Grid & Layout Overrides */
+
+/* Large Laptops / Tablets Landscape */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 20px;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 30px;
+  }
+  
+  .footer-brand {
+    grid-column: span 3;
+  }
+  
+  .dashboard-sidebar {
+    width: 200px;
+  }
+  
+  .dashboard-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* Tablets Portrait & Small Screens */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 60px 0;
+  }
+  
+  /* Navbar Overrides */
+  .nav-menu, .nav-search {
+    display: none; /* Collapsed on mobile, shown in overlay */
+  }
+  
+  .menu-trigger {
+    display: flex;
+  }
+  
+  .nav-mobile-overlay.active {
+    display: flex;
+  }
+  
+  .nav-mobile-overlay .nav-search {
+    display: flex;
+    width: 100%;
+    margin-bottom: 12px;
+  }
+  
+  .nav-mobile-overlay .nav-menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+  }
+  
+  .nav-mobile-overlay .nav-link {
+    font-size: 1.1rem;
+    width: 100%;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  /* Footer Grid columns */
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .footer-brand {
+    grid-column: span 2;
+  }
+  
+  /* Dashboard layout */
+  .dashboard-container {
+    flex-direction: column;
+  }
+  
+  .dashboard-sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 24px;
+    gap: 16px;
+  }
+  
+  .dashboard-sidebar .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .sidebar-link {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+  }
+  
+  .sidebar-link.active {
+    border-left: none;
+    border-bottom: 2px solid var(--color-orange);
+    border-radius: var(--radius-sm);
+    padding-left: 12px;
+  }
+  
+  .dashboard-content {
+    padding: 24px;
+  }
+  
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  
+  /* Card structures */
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* Small Mobiles & Handhelds */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+  
+  .section-padding {
+    padding: 40px 0;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-brand {
+    grid-column: span 1;
+  }
+  
+  .form-container {
+    padding: 24px;
+  }
+  
+  .nav-actions {
+    gap: 12px;
+  }
+  
+  .nav-avatar-btn span {
+    display: none; /* Hide name on small mobiles */
+  }
+  
+  .ticket-pass-body {
+    padding: 16px;
+  }
+  
+  .ticket-info-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  .ticket-pass-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .ticket-pass-footer .btn {
+    width: 100%;
+  }
+}
